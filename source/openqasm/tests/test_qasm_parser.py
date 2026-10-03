@@ -862,6 +862,10 @@ def test_unary_expression():
     ~b;
     !b;
     -i;
+    +i;
+    -+i;
+    + +i;
+    +(+i);
     """.strip()
 
     program = parse(p)
@@ -885,6 +889,39 @@ def test_unary_expression():
                     expression=Identifier(name="i"),
                 )
             ),
+            ExpressionStatement(
+                expression=UnaryExpression(
+                    op=UnaryOperator["+"],
+                    expression=Identifier(name="i"),
+                )
+            ),
+            ExpressionStatement(
+                expression=UnaryExpression(
+                    op=UnaryOperator["-"],
+                    expression=UnaryExpression(
+                        op=UnaryOperator["+"],
+                        expression=Identifier(name="i"),
+                    ),
+                )
+            ),
+            ExpressionStatement(
+                expression=UnaryExpression(
+                    op=UnaryOperator["+"],
+                    expression=UnaryExpression(
+                        op=UnaryOperator["+"],
+                        expression=Identifier(name="i"),
+                    ),
+                )
+            ),
+            ExpressionStatement(
+                expression=UnaryExpression(
+                    op=UnaryOperator["+"],
+                    expression=UnaryExpression(
+                        op=UnaryOperator["+"],
+                        expression=Identifier(name="i"),
+                    ),
+                )
+            ),
         ]
     )
 
@@ -901,6 +938,10 @@ def test_binary_expression():
     i1 << i2;
     i1 - i2;
     i1 / i2;
+    0+x;
+    0 + x;
+    0 +x;
+    0+ +x;
     """.strip()
 
     program = parse(p)
@@ -974,6 +1015,37 @@ def test_binary_expression():
                     op=BinaryOperator["/"],
                     lhs=Identifier(name="i1"),
                     rhs=Identifier(name="i2"),
+                )
+            ),
+            ExpressionStatement(
+                expression=BinaryExpression(
+                    op=BinaryOperator["+"],
+                    lhs=IntegerLiteral(value=0),
+                    rhs=Identifier(name="x"),
+                )
+            ),
+            ExpressionStatement(
+                expression=BinaryExpression(
+                    op=BinaryOperator["+"],
+                    lhs=IntegerLiteral(value=0),
+                    rhs=Identifier(name="x"),
+                )
+            ),
+            ExpressionStatement(
+                expression=BinaryExpression(
+                    op=BinaryOperator["+"],
+                    lhs=IntegerLiteral(value=0),
+                    rhs=Identifier(name="x"),
+                )
+            ),
+            ExpressionStatement(
+                expression=BinaryExpression(
+                    op=BinaryOperator["+"],
+                    lhs=IntegerLiteral(value=0),
+                    rhs=UnaryExpression(
+                        op=UnaryOperator["+"],
+                        expression=Identifier(name="x"),
+                    ),
                 )
             ),
         ]
@@ -2453,6 +2525,13 @@ class TestFailurePaths:
         p = "for a in b {};"  # No type of for-loop variable.
         with pytest.raises(QASM3ParsingError):
             parse(p)
+
+    def test_double_plus_is_not_repeated_unary_plus(self):
+        # `++` lexes as the alias-concatenation token; repeated unary plus needs `+ +a`.
+        with pytest.raises(QASM3ParsingError, match="parse failed"):
+            parse("++a;")
+        with pytest.raises(QASM3ParsingError, match="parse failed"):
+            parse("0++a;")
 
     @pytest.mark.parametrize("keyword", ("continue", "break"))
     def test_control_flow_outside_loop(self, keyword):
