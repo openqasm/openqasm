@@ -1,0 +1,7 @@
+---
+fixes:
+  - |
+    Fixed the ``examples/msd.qasm`` example, which assigned to an undeclared
+    variable and read classical variables before they were initialized.
+    The variables are now declared and initialized, so the example is
+    well-defined.
