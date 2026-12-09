@@ -11,7 +11,7 @@ OpenQASM started as a [Qiskit project](https://qiskit.org)
 
 ## :bangbang: Call for Applicants for Technical Steering Committee Membership! :bangbang:
 
-We are searching for candidates for the role of [TSC Secretary](governance.md#tsc-secretary).
+We are searching for candidates for the role of TSC Member.
 The TSC membership will elect 3 seats on the TSC in early 2027.
 Candidates should familiarize themselves with the [responsibilties of the role](governance.md#roles).
 If you are interested in presenting yourself as a candidate, please respond to the Issue [Call for OpenQASM Technical Steering
