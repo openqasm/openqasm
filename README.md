@@ -9,13 +9,13 @@ This repo contains the OpenQASM specification, examples, and tools for the OpenQ
 OpenQASM started as a [Qiskit project](https://qiskit.org)
 
 
-## :bangbang: Call for Applicants for TSC Secretary! :bangbang:
+## :bangbang: Call for Applicants for Technical Steering Committee Membership! :bangbang:
 
 We are searching for candidates for the role of [TSC Secretary](governance.md#tsc-secretary).
-The TSC will select a new Secretary during a TSC meeting in November, 2025.
-Candidates should familiarize themselves with the [responsibilties of the role](governance.md#tsc-secretary).
-If you are interested in presenting yourself as a candidate, please contact Jack Woehr,
-the current Secretary, at [jack.woehr@procern.com](mailto:jack.woehr@procern.com) before November, 2025.
+The TSC membership will elect 3 seats on the TSC in early 2027.
+Candidates should familiarize themselves with the [responsibilties of the role](governance.md#roles).
+If you are interested in presenting yourself as a candidate, please respond to the Issue [Call for OpenQASM Technical Steering
+Committee Candidates for 2027 election](https://github.com/openqasm/openqasm/issues/726)
 
 ## Current version: **3.1**
 
