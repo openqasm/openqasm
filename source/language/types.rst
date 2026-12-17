@@ -1082,14 +1082,17 @@ is disallowed.
 +--------------+-----------+-----------+-----------+-----------+-----------+-----------+
 | **angle**    | :gbg:`R5` | :gbg:`R3` | :rbg:`N`  | :rbg:`N`  | :gbg:`R4` | :rbg:`N`  |
 +--------------+-----------+-----------+-----------+-----------+-----------+-----------+
-| **complex**  | :rbg:`R5` | :rbg:`N`  | :rbg:`N`  | :rbg:`N`  | :rbg:`N`  | :gbg:`R2` |
+| **complex**  | :gbg:`R5` | :rbg:`N`  | :rbg:`N`  | :rbg:`N`  | :rbg:`N`  | :gbg:`R2` |
 +--------------+-----------+-----------+-----------+-----------+-----------+-----------+
 
 Implicit cast table
 ~~~~~~~~~~~~~~~~~~~
 
 This table only fills in the behavior that is different from the explicit cast
-table.
+table.  A blank cell means that the implicit behavior is the same as the
+corresponding cell of the explicit cast table.  The ``angle`` to ``angle`` cell
+refers to angles of differing precision; assigning a value to a target of the
+same ``angle`` type is not a cast.
 
 +--------------+-----------------------------------------------------------------------+
 |              |                         :center:`Casting To`                          |
@@ -1104,7 +1107,7 @@ table.
 +--------------+-----------+-----------+-----------+-----------+-----------+-----------+
 | **float**    |           |           |           |           |           |           |
 +--------------+-----------+-----------+-----------+-----------+-----------+-----------+
-| **angle**    |           |           |           |           | :rbg:`N`  |           |
+| **angle**    |           | :rbg:`N`  |           |           | :rbg:`N`  |           |
 +--------------+-----------+-----------+-----------+-----------+-----------+-----------+
 | **complex**  |           |           |           |           |           |           |
 +--------------+-----------+-----------+-----------+-----------+-----------+-----------+
@@ -1119,6 +1122,10 @@ casts.
 
 **N**
    Cast is disallowed.
+
+**(blank)**
+   Implicit cast table only: the behavior is the same as the corresponding cell
+   of the explicit cast table.
 
 **R1 (Scalar bit equivalence)**
    Scalar ``bit`` is interchangeable with ``bool`` for value casts, so wherever
@@ -1137,12 +1144,12 @@ casts.
 
 **R2 (C99 casts)**
    Within ``int``, ``uint``, ``float``, and ``complex``, all size variants
-   (sized or unsized) cast freely in both directions, mimicking C99 semantics;
-   except for ``complex`` to ``int``, ``uint``, or ``float``.  Casting a
-   floating-point value to an integer type discards the fractional part.
-   Casting between ``int[n]`` and ``uint[n]`` preserves the bit ordering,
-   specifically it should be the case that ``x == int[n](uint[n](x))`` and
-   vice versa.
+   (sized or unsized) cast freely in both directions, mimicking C99 semantics.
+   The exception is ``complex``, which does not cast to ``int``, ``uint``, or
+   ``float``.  Casting a floating-point value to an integer type discards the
+   fractional part.  Casting between ``int[n]`` and ``uint[n]`` preserves the
+   bit ordering, specifically it should be the case that
+   ``x == int[n](uint[n](x))`` and vice versa.
 
    .. code-block::
 
@@ -1225,10 +1232,11 @@ casts.
    ``false``/``0`` and ``true``/``1`` cast to the zero and one values of
    ``int``, ``uint``, and ``float`` respectively.
 
-**Note: duration**
-   Casts between ``duration`` and other types are not allowed.  ``duration``
-   values can be converted to ``float`` using the division operator, see
-   :ref:`divideDuration`.
+Types that do not appear in the tables cannot take part in casts at all.
+``qubit`` and ``qubit[n]`` cannot be cast to or from any other type, and casts
+between ``duration`` or ``stretch`` and any other type are not allowed.
+``duration`` values can still be converted to ``float`` using the division
+operator, as described below.
 
 .. _divideDuration:
 
