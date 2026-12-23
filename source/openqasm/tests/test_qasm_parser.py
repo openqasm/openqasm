@@ -1910,6 +1910,33 @@ def test_ambiguous_gate_calls():
     )
 
 
+@pytest.mark.parametrize(
+    ("statement", "statement_type"),
+    [
+        ("h q[0];", QuantumGate),
+        ("cx q[0], q[1];", QuantumGate),
+        ("rz(0.1) q[1];", QuantumGate),
+        ("measure_iq $0;", QuantumGate),
+        ("measure_iq $0 -> c;", QuantumMeasurementStatement),
+        ("measure $0;", QuantumMeasurementStatement),
+        ("measure $0 -> c;", QuantumMeasurementStatement),
+    ],
+)
+def test_no_full_context_prediction(monkeypatch, statement, statement_type):
+    """Test that ANTLR can choose the statement type without falling back to full-context
+    prediction.  The fallback is slow and is not cached, so it would be repeated for every such
+    statement in a program."""
+
+    def full_context(*args, **kwargs):
+        pytest.fail("ANTLR used full-context prediction")
+
+    monkeypatch.setattr(
+        "antlr4.atn.ParserATNSimulator.ParserATNSimulator.execATNWithFullContext", full_context
+    )
+    program = parse(statement)
+    assert [type(x) for x in program.statements] == [statement_type]
+
+
 def test_branch_statement():
     p = """
     if(temp == 1) { ry(pi / 2) q; } else end;

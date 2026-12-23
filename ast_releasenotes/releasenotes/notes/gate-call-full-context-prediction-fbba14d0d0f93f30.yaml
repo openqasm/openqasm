@@ -1,0 +1,6 @@
+---
+fixes:
+  - |
+    Fixed a performance regression in version 1.0.2 of the parser, where every
+    gate call such as ``h q[0];`` made ANTLR fall back to slow full-context
+    prediction. The parsed AST is unchanged.
