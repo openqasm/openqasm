@@ -92,9 +92,15 @@ gateCallStatement:
     gateModifier* Identifier (LPAREN expressionList? RPAREN)? designator? gateOperandList SEMICOLON
     | gateModifier* GPHASE (LPAREN expressionList? RPAREN)? designator? gateOperandList? SEMICOLON
 ;
-// measureArrowAssignmentStatement also permits the case of not assigning the
-// result to any classical value too.
-measureArrowAssignmentStatement: (measureExpression | quantumCallExpression) (ARROW indexedIdentifier)? SEMICOLON;
+/* `measureArrowAssignmentStatement` also permits the case of not assigning the
+ * result of a `measureExpression` to any classical value.  A
+ * `quantumCallExpression` with no target looks grammatically identical to a
+ * `gateCallStatement`, so the target is required here to avoid an ambiguity that
+ * would make ANTLR use slow full-context prediction for every gate call. */
+measureArrowAssignmentStatement:
+    measureExpression (ARROW indexedIdentifier)? SEMICOLON
+    | quantumCallExpression ARROW indexedIdentifier SEMICOLON
+;
 resetStatement: RESET gateOperand SEMICOLON;
 
 // Primitive declaration statements.
